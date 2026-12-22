@@ -1,0 +1,11 @@
+{{define "content"}}
+{{$e := .D.Equipment}}
+<div class="page-head"><h1>{{$e.Title}} {{if not $e.Active}}{{badge "muted" "Out of use"}}{{else if $e.Overdue .D.Today}}{{badge "bad" "Calibration overdue"}}{{end}}</h1>{{if can $ "operator"}}<div class="actions"><a class="button ghost" href="/equipment/{{$e.ID}}/edit">Edit or new calibration</a></div>{{end}}</div>
+<section class="card"><dl class="facts"><dt>Calibrated until</dt><dd>{{$e.Due.Text}}</dd><dt>Report</dt><dd>{{if $e.Report}}{{$e.Report}}{{else}}–{{end}}</dd></dl></section>
+<h2>Results made with it</h2>
+<form method="get" class="filters"><label>Since <input type="date" name="from" value="{{.D.From}}"></label><button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>When</th><th>Step</th><th>Record</th><th>Serial number</th><th>Where is it?</th></tr></thead><tbody>{{range .D.Entries}}<tr{{if .Entry.VoidBy}} class="void"{{end}}><td class="date">{{datetime .Entry.CreatedAt}}</td><td>{{.Step.Title}}{{if eq .Step.Kind "measure"}}: {{num .Entry.Value}} {{.Step.Unit}}{{end}}</td><td class="date"><a href="/orders/{{.Place.Order.ID}}">{{.Place.Order.Number}}</a></td><td>{{if .Place.Unit.Serial}}<a href="/units/{{.Place.Unit.ID}}">{{.Place.Unit.Serial}}</a>{{else}}all{{end}}</td><td>{{.Place.Status}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No results found.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Use this list if a calibration shows that the equipment was wrong.</p>
+{{pager .D.Pager}}
+{{template "history" .D.History}}
+{{end}}

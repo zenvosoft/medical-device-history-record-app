@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}<div class="form-grid">
+{{input .D.F "ref" "Catalogue number" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}
+{{input .D.F "di" "Device identifier (GTIN, 14 digits)" "text" "maxlength=14" "inputmode=numeric"}}
+{{choose .D.F "tracking" "Record" .D.Trackings "required"}}
+{{input .D.F "prefix" "Start of the serial numbers" "text" "maxlength=15" "placeholder=PX-"}}
+{{input .D.F "next_serial" "Next serial number" "number" "required" "min=1"}}
+{{input .D.F "shelf_months" "Months until expiry (0 = none)" "number" "required" "min=0" "max=600"}}</div>
+{{textarea .D.F "label" "Label text" "required" "maxlength=1000"}}
+<p class="hint">These words are filled in: {name} {ref} {lot} {serial} {made} {expires} {maker} {udi}. A line is left out if its value is empty. Check with the rules of your market what the label has to say.</p>
+{{if .D.ID}}{{checkbox .D.F "active" "Still made"}}<p class="hint">Changes apply to new records only.</p>{{end}}
+<button type="submit">Save</button></form>
+{{end}}

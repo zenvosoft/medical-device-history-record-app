@@ -1,0 +1,4 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<form method="post" class="card narrow left">{{csrf .}}{{formerror .D.F}}{{input .D.F "code" "Number" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "due" "Calibrated until, that day included" "date"}}{{input .D.F "report" "Calibration report" "text" "maxlength=100"}}<p class="hint">Leave the day empty for equipment that needs no calibration.</p>{{if .D.ID}}{{checkbox .D.F "active" "In use"}}{{end}}<button type="submit">Save</button></form>
+{{end}}

@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Shipments</h1><div class="actions"><a class="button ghost" href="/shipments.csv?q={{.D.Search}}">Export CSV</a></div></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Search}}" placeholder="Customer, lot or serial number" aria-label="Search"><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Customer</th><th>Device</th><th>Lot</th><th>Serial number</th><th class="num">Quantity</th><th>Return</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td class="date">{{.Shipment.Day.Text}}</td><td>{{.Shipment.Customer}}<br><span class="hint">{{.Shipment.Reference}}</span></td><td>{{.Order.Product.Title}}</td><td><a href="/orders/{{.Order.ID}}">{{.Order.LotCode}}</a></td><td>{{if .Unit.Serial}}<a href="/units/{{.Unit.ID}}">{{.Unit.Serial}}</a>{{else}}–{{end}}</td><td class="num">{{.Shipment.Quantity}}</td><td>{{if .Shipment.Returned}}{{.Shipment.Returned.Text}}<br><span class="hint">{{.Shipment.ReturnNote}}</span>{{else if can $ "operator"}}<details><summary>Came back</summary><form method="post" action="/shipments/{{.Shipment.ID}}/return" class="small-form">{{csrf $}}<input type="date" name="day" value="{{$.D.Today}}" required aria-label="Day"><input name="note" required maxlength="300" placeholder="Reason" aria-label="Reason"><button type="submit" class="ghost">Save</button></form></details>{{else}}–{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No shipments found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

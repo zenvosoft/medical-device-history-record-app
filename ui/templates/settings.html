@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Settings</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D}}
+{{textarea .D "maker" "Name and address of the maker, for labels and records" "required" "maxlength=200"}}
+{{textarea .D "label" "Label text proposed for new devices" "required" "maxlength=1000"}}
+{{input .D "warn_days" "Show calibration and expiry this many days before" "number" "required" "min=0" "max=365"}}
+{{checkbox .D "password" "Ask for the password again for approval, decision and release"}}
+{{checkbox .D "password_step" "Ask for the password again for each step"}}
+<button type="submit">Save</button></form>
+{{end}}

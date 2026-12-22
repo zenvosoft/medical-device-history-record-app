@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Devices</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/devices/new">Add device</a></div>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Search}}" placeholder="Catalogue number or name" aria-label="Search"><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Catalogue number</th><th>Name</th><th>Record for</th><th>Revision</th><th class="num">Records</th><th class="num">Open</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/devices/{{.Device.ID}}">{{.Device.Ref}}</a></td><td>{{.Device.Name}}{{if not .Device.Active}} {{badge "muted" "No longer made"}}{{end}}</td><td>{{if .Device.Serial}}each device{{else}}the lot{{end}}</td><td>{{if .Current.ID}}{{.Current.Revision}}{{else}}{{badge "warn" "None approved"}}{{end}}</td><td class="num">{{.Orders}}</td><td class="num">{{.Open}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No devices found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

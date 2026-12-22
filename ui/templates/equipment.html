@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Equipment</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/equipment/new">Add equipment</a></div>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Number</th><th>Name</th><th>Calibrated until</th><th>Report</th><th>State</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/equipment/{{.ID}}">{{.Code}}</a></td><td>{{.Name}}</td><td class="date">{{.Due.Text}}</td><td>{{.Report}}</td><td>{{if not .Active}}{{badge "muted" "Out of use"}}{{else if .Overdue $.D.Today}}{{badge "bad" "Calibration overdue"}}{{else}}{{badge "good" "Can be used"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">No equipment yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

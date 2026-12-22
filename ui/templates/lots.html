@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Component lots</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/lots/new">Receive a lot</a></div>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Search}}" placeholder="Part, lot, supplier or certificate" aria-label="Search"><select name="state" aria-label="State"><option value="">All states</option>{{range .D.States}}<option value="{{.Value}}"{{if eq .Value $.D.State}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Lot</th><th>Supplier</th><th class="num">Left</th><th>Expires</th><th>State</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{.Lot.Part}}</td><td><a href="/lots/{{.Lot.ID}}">{{.Lot.Code}}</a></td><td>{{.Lot.Supplier}}</td><td class="num">{{num .Left}} of {{num .Lot.Quantity}}</td><td class="date">{{.Lot.Expires.Text}}</td><td>{{template "lotstate" .Lot.State}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No lots found.</td></tr>{{end}}</tbody></table></div>
+{{pager .D.Pager}}
+{{end}}

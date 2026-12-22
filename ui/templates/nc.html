@@ -1,0 +1,14 @@
+{{define "content"}}
+{{$n := .D.NC}}
+<div class="page-head"><h1>{{$n.Ref}} {{template "ncstate" $n}}</h1></div>
+<section class="card"><dl class="facts"><dt>Record</dt><dd><a href="/orders/{{.D.Order.ID}}">{{.D.Order.Number}}</a>, {{.D.Order.Product.Title}}, lot {{.D.Order.LotCode}}</dd><dt>Device</dt><dd>{{if .D.Unit.Serial}}<a href="/units/{{.D.Unit.ID}}">{{.D.Unit.Serial}}</a>{{else}}Whole order{{end}}</dd><dt>What is wrong</dt><dd class="lines">{{$n.Text}}</dd><dt>Reported</dt><dd>{{datetime $n.CreatedAt}} by {{$n.By}}</dd>{{if not $n.Open}}<dt>Decision</dt><dd>{{$n.DecisionText}}{{if $n.Lost}}, {{$n.Lost}} pieces{{end}}{{if .D.From.ID}}, from step {{.D.From.Title}}{{end}}</dd><dt>Reason</dt><dd class="lines">{{$n.Reason}}</dd><dt>Decided</dt><dd>{{datetime $n.DecidedAt}} by {{$n.DecidedBy}}</dd>{{end}}</dl></section>
+{{if and $n.Open .D.Order.Open}}{{if can $ "supervisor"}}{{if eq $n.By .User.Username}}<p>You reported this yourself, so another person has to decide.</p>{{else}}
+<form method="post" action="/ncs/{{$n.ID}}/decide" class="card narrow left"><h2>Decide</h2>{{csrf .}}{{formerror .D.F}}
+{{choose .D.F "what" "Decision" .D.Decisions "required"}}
+{{choose .D.F "from_step" "For rework: start again at step" .D.Restart}}
+{{if not .D.Serial}}{{input .D.F "lost" (printf "For scrap: pieces, at most %d" .D.Good) "number" "min=1"}}{{end}}
+{{textarea .D.F "reason" "Reason, and for rework what has to be done" "required" "maxlength=1000"}}
+{{if .D.Password}}{{input .D.F "password" "Your password" "password" "required" "autocomplete=current-password"}}{{end}}
+<button type="submit">Sign the decision</button></form>
+<p class="hint">Rework: signatures from the chosen step on no longer count and the steps are done again. Scrap: the device leaves the order. Use as it is: the step counts as finished. Wrong entry: the step is signed again, and the reports leave it out.</p>{{end}}{{else}}<p class="hint">Quality decides.</p>{{end}}{{end}}
+{{end}}

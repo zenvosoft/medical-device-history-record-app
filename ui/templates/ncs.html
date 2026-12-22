@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Nonconformances</h1><div class="actions"><a class="button ghost" href="/ncs.csv?{{.D.Export}}">Export CSV</a></div></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Search}}" placeholder="Number, text, lot or serial number" aria-label="Search"><select name="state" aria-label="Decision"><option value="">All</option>{{range .D.States}}<option value="{{.Value}}"{{if eq .Value $.D.State}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Filter</button></form>
+{{template "nctable" .D.Rows}}
+{{pager .D.Pager}}
+{{end}}

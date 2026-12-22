@@ -1,0 +1,8 @@
+{{define "content"}}
+{{$l := .D.Lot}}
+<div class="page-head"><h1>{{$l.Title}} {{template "lotstate" $l.State}}</h1><div class="actions"><a class="button ghost" href="/lots/{{$l.ID}}/where.csv">Export CSV</a>{{if and (eq $l.State "waiting") (can $ "operator")}}<a class="button ghost" href="/lots/{{$l.ID}}/edit">Edit</a>{{end}}</div></div>
+<section class="card"><dl class="facts"><dt>Supplier</dt><dd>{{$l.Supplier}}</dd><dt>Certificate</dt><dd>{{if $l.Certificate}}{{$l.Certificate}}{{else}}–{{end}}</dd><dt>Quantity</dt><dd>{{num .D.Left}} left of {{num $l.Quantity}}</dd><dt>Expires</dt><dd>{{$l.Expires.Text}}</dd>{{if $l.DecidedBy}}<dt>Decision</dt><dd>{{$l.DecidedBy}}{{if $l.Note}}: {{$l.Note}}{{end}}</dd>{{end}}</dl></section>
+{{if and (can $ "supervisor") (ne $l.State "rejected")}}<form method="post" action="/lots/{{$l.ID}}/decide" class="card small-form">{{csrf .}}<input name="note" maxlength="500" placeholder="Inspection result, or reason to reject" aria-label="Note">{{if eq $l.State "waiting"}}<button type="submit" name="state" value="accepted">Accept</button>{{end}}<button type="submit" name="state" value="rejected" class="danger">Reject</button></form>{{end}}
+<h2>Where is it?</h2>{{template "places" .D.Where}}
+{{template "history" .D.History}}
+{{end}}

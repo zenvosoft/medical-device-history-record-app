@@ -1,0 +1,67 @@
+/* Styles specific to device history records. */
+.passport{display:flex;flex-wrap:wrap;gap:0;justify-content:center;margin:0 1rem 4rem}
+.passport span{background:#fff;border:1px solid var(--line);border-left-width:0;padding:.8rem 1.1rem;font-weight:600}
+.passport span:first-child{border-left-width:1px;border-radius:8px 0 0 8px;background:var(--accent);color:#fff}
+.passport span:last-child{border-radius:0 8px 8px 0}
+.meter{height:10px;background:#e8ecf0;border-radius:6px;overflow:hidden;margin:.3rem 0;min-width:6rem}
+.meter span{display:block;height:100%;background:var(--accent)}
+.now{border-left:6px solid var(--accent)}
+.now.stop{border-left-color:var(--bad)}
+.now h2{font-size:1.4rem}
+.big-choice{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;border:0;padding:0;margin:0 0 1rem}
+.big-choice label{display:flex;align-items:center;justify-content:center;gap:.6rem;border:2px solid var(--line);border-radius:8px;padding:1rem;font-size:1.1rem;font-weight:700;cursor:pointer;margin:0}
+.big-choice label:has(input:checked){border-color:var(--accent);background:var(--bg)}
+.big-choice input{width:auto}
+.lines{white-space:pre-line;overflow-wrap:anywhere}
+.limit{font-size:1.1rem;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.6rem;margin-bottom:1rem}
+.tile{background:#fff;border:1px solid var(--line);border-top:5px solid var(--warn);border-radius:8px;padding:.6rem .8rem;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+.tile b,.tile span{display:block}
+.tile.ok{border-top-color:var(--good)}
+.tile.held{border-top-color:var(--bad)}
+.tile.out{border-top-color:#8b96a1;color:var(--muted)}
+.tile.out b{text-decoration:line-through}
+.gaps{margin:0;padding-left:1.2rem}
+.need{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:.6rem 1.2rem;align-items:center;border-top:1px solid var(--line);padding:.7rem 0}
+.need form{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}
+.need select{flex:2;min-width:9rem;width:auto}
+.need input{flex:1;min-width:6rem;width:auto}
+.small-form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.5rem}
+.small-form input:not([type=checkbox]),.small-form select{flex:1;min-width:8rem;width:auto}
+.void td{color:var(--muted)}
+.void .value{text-decoration:line-through}
+.date{white-space:nowrap}
+.label{display:inline-block;border:2px solid #17202a;border-radius:6px;background:#fff;color:#17202a;padding:.7rem 1rem;white-space:pre-line;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere;max-width:26rem;margin:0}
+.sum{font-family:Consolas,monospace;font-size:.8rem;overflow-wrap:anywhere}
+.sheet{background:#fff;border:1px solid #6b7680;padding:1.5rem;margin-bottom:1rem;max-width:1000px;overflow-x:auto}
+.sheet>header{display:flex;justify-content:space-between;gap:1rem;border-bottom:3px solid #17202a;padding-bottom:.6rem;margin-bottom:1rem}
+.sheet h2{margin:1.4rem 0 .5rem;font-size:1.1rem}
+.sheet table{display:table;margin-bottom:.5rem;font-size:.92rem}
+.sheet th,.sheet td{border:1px solid #aab4be;padding:.3rem .5rem}
+.stamp{border:3px solid #a16207;color:#a16207;font-weight:800;padding:.4rem .9rem;border-radius:4px;display:inline-block;margin:0 0 1rem;text-transform:uppercase}
+.stamp.released{border-color:#15803d;color:#15803d}
+.stamp.rejected{border-color:#b91c1c;color:#b91c1c}
+.plain{display:table}
+.plain th,.plain td{padding:.4rem .6rem}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.3rem .8rem;margin-bottom:1rem}
+.picks .check{margin:0}
+details.card{overflow-x:auto}
+summary{cursor:pointer;font-weight:600}
+details[open]>summary{margin-bottom:.8rem}
+@media (max-width:800px){
+.need{grid-template-columns:1fr}
+.sheet{padding:.8rem}
+.sheet>header{flex-direction:column}
+dl.facts{grid-template-columns:1fr;gap:.1rem}
+dl.facts dd{margin-bottom:.5rem}
+}
+@media print{
+.no-print{display:none!important}
+.sheet{border:0;padding:0;max-width:none}
+main{padding:0}
+.sheet tr{break-inside:avoid}
+}
+.flash.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.need:first-child{border-top:0}
+.sheet tr:last-child td,.sheet tr:last-child th{border-bottom:1px solid #aab4be}
+.result{min-width:11rem}

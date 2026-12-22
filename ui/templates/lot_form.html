@@ -1,0 +1,4 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D}}<div class="form-grid">{{input .D "part" "Part number" "text" "required" "maxlength=40"}}{{input .D "code" "Lot of the supplier" "text" "required" "maxlength=60"}}{{input .D "supplier" "Supplier" "text" "required" "maxlength=100"}}{{input .D "certificate" "Certificate number" "text" "maxlength=100"}}{{input .D "quantity" "Quantity" "number" "required" "min=0" "step=any"}}{{input .D "expires" "Expires, if it does" "date"}}</div><button type="submit">Save</button></form>
+{{end}}

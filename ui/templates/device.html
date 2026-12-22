@@ -1,0 +1,10 @@
+{{define "content"}}
+{{$d := .D.Device}}{{$draft := false}}{{range .D.Masters}}{{if not .Approved}}{{$draft = true}}{{end}}{{end}}
+<div class="page-head"><h1>{{$d.Title}}{{if not $d.Active}} {{badge "muted" "No longer made"}}{{end}}</h1>{{if can $ "operator"}}<div class="actions"><a class="button ghost" href="/devices/{{$d.ID}}/edit">Edit</a>{{if and .D.Current.ID $d.Active}}<a class="button" href="/orders/new?device={{$d.ID}}">New record</a>{{end}}</div>{{end}}</div>
+<div class="grid two"><section class="card"><dl class="facts"><dt>Identifier</dt><dd>{{if $d.DI}}{{$d.DI}}{{else}}none{{end}}</dd><dt>Record for</dt><dd>{{if $d.Serial}}each device, next {{printf "%s%05d" $d.Prefix $d.NextSerial}}{{else}}the lot{{end}}</dd><dt>Expiry</dt><dd>{{if $d.ShelfMonths}}{{$d.ShelfMonths}} months{{else}}none{{end}}</dd></dl></section><section class="card"><h2>Label text</h2><p class="label">{{$d.Label}}</p></section></div>
+<h2>Revisions</h2>
+<div class="table-wrap"><table><thead><tr><th>Revision</th><th>Reason</th><th>State</th></tr></thead><tbody>{{range .D.Masters}}<tr><td><a href="/revisions/{{.ID}}">{{.Revision}}</a></td><td>{{.Reason}}</td><td>{{if not .Approved}}{{badge "warn" "Draft"}}{{else if eq .ID $.D.Current.ID}}{{badge "good" "For new records"}}{{else}}{{badge "muted" "Replaced"}}{{end}}{{if .Approved}} <span class="hint">{{.ApprovedBy}}, {{date .ApprovedAt}}</span>{{end}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No revision yet.</td></tr>{{end}}</tbody></table></div>
+{{if and (can $ "operator") (not $draft)}}<form method="post" action="/devices/{{$d.ID}}/revisions" class="card"><h2>Start revision</h2>{{csrf .}}{{input .D.F "reason" "Reason" "text" "required" "maxlength=500"}}{{textarea .D.F "documents" "Drawings and specifications with their versions" "maxlength=1000"}}<button type="submit">Start</button><p class="hint">Steps and components of the last revision are copied.</p></form>{{end}}
+<h2>Records</h2>{{template "ordertable" .D.Orders}}
+{{template "history" .D.History}}
+{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Records</h1><div class="actions"><a class="button ghost" href="/orders.csv?{{.D.Export}}">Export CSV</a>{{if can $ "operator"}}<a class="button" href="/orders/new">New record</a>{{end}}</div></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Search}}" placeholder="Record, lot or device" aria-label="Search"><select name="state" aria-label="State"><option value="">All states</option>{{range .D.States}}<option value="{{.Value}}"{{if eq .Value $.D.State}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Filter</button></form>
+{{template "ordertable" .D.Rows}}
+{{pager .D.Pager}}
+{{end}}

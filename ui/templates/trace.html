@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Trace</h1>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Search}}" placeholder="Serial number, lot, UDI, part or customer" aria-label="Search" autofocus><button type="submit">Find</button></form>
+{{if not .D.Search}}<section class="card"><p>Scan a label or type any number: of a device, a lot, a component, a part inside, a tool, a delivery note or a customer.</p></section>{{end}}
+{{if .D.None}}<section class="card"><p>Nothing found for <b>{{.D.Search}}</b>.</p></section>{{end}}
+{{if .D.Units}}<h2>Devices ({{.D.Total}})</h2>{{template "places" .D.Units}}{{if gt .D.Total 200}}<p class="hint">The first 200 are shown.</p>{{end}}{{end}}
+{{if .D.Lots}}<h2>Component lots</h2><div class="table-wrap"><table><tbody>{{range .D.Lots}}<tr><td><a href="/lots/{{.Lot.ID}}">{{.Lot.Title}}</a></td><td>{{.Lot.Supplier}}</td><td>{{template "lotstate" .Lot.State}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{if .D.Equipment}}<h2>Equipment</h2><div class="table-wrap"><table><tbody>{{range .D.Equipment}}<tr><td><a href="/equipment/{{.ID}}">{{.Title}}</a></td><td>calibrated until {{.Due.Text}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{if .D.Shipments}}<h2>Shipments</h2><div class="table-wrap"><table><tbody>{{range .D.Shipments}}<tr><td class="date">{{.Shipment.Day.Text}}</td><td>{{.Shipment.Customer}} <span class="hint">{{.Shipment.Reference}}</span></td><td>{{.Order.Product.Title}}, lot {{.Order.LotCode}}</td><td>{{if .Unit.Serial}}<a href="/units/{{.Unit.ID}}">{{.Unit.Serial}}</a>{{else}}{{.Shipment.Quantity}} pieces{{end}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{end}}

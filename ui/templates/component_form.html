@@ -1,0 +1,4 @@
+{{define "content"}}
+<h1>{{.Title}}</h1><p>{{.D.Master.Device.Title}}, revision {{.D.Master.Master.Revision}}</p>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}<div class="form-grid">{{input .D.F "part" "Part number" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "per_unit" "Quantity for one device" "number" "required" "min=0" "step=any"}}{{input .D.F "unit" "Unit" "text" "required" "maxlength=20"}}{{choose .D.F "step_id" "Needed before this step is signed" .D.Steps "required"}}</div><button type="submit">Save</button> <a class="button ghost" href="/revisions/{{.D.Master.Master.ID}}">Back</a></form>
+{{end}}

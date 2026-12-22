@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>{{.Title}}</h1><p>{{.D.Master.Device.Title}}, revision {{.D.Master.Master.Revision}}</p>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}<div class="form-grid">{{input .D.F "position" "Number, sets the order" "number" "required" "min=1" "max=9999"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{choose .D.F "kind" "Kind" .D.Kinds "required"}}</div>
+{{textarea .D.F "instruction" "Instruction" "maxlength=2000"}}
+<div class="form-grid">{{input .D.F "min" "Lower limit" "number" "step=any"}}{{input .D.F "max" "Upper limit" "number" "step=any"}}{{input .D.F "unit" "Unit, such as bar" "text" "maxlength=20"}}</div><p class="hint">Limits are used for measurements only. A value on the limit passes.</p>
+{{if .D.Master.Device.Serial}}{{checkbox .D.F "once" "One time for the whole order, such as sterilisation"}}{{end}}
+{{checkbox .D.F "equipment" "Calibrated equipment has to be named"}}{{checkbox .D.F "second" "A second person has to check"}}
+<button type="submit">Save</button> <a class="button ghost" href="/revisions/{{.D.Master.Master.ID}}">Back</a></form>
+{{end}}

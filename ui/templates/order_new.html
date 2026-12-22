@@ -1,0 +1,12 @@
+{{define "content"}}
+<h1>New record</h1>
+{{if .D.Devices}}<form method="post" class="card narrow left">{{csrf .}}{{formerror .D.F}}
+{{choose .D.F "device_id" "Device" .D.Devices "required"}}
+{{input .D.F "lot_code" "Lot" "text" "required" "maxlength=20" "placeholder=2612-A"}}
+{{input .D.F "quantity" "Planned quantity" "number" "required" "min=1"}}
+{{input .D.F "made" "Day of production, as on the label" "date" "required"}}
+{{input .D.F "note" "Note, such as the production order" "text" "maxlength=500"}}
+<p class="hint">The record uses the approved revision of today and keeps it. Serial numbers are given when you start. Name, identifier, label and maker are kept as they are now.</p>
+<button type="submit">Start</button></form>
+{{else}}<section class="card"><p>No device has an approved revision yet. <a href="/devices">Open the devices</a> to add one.</p></section>{{end}}
+{{end}}

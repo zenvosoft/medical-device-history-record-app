@@ -1,0 +1,10 @@
+{{define "content"}}
+<div class="page-head"><h1>Overview</h1>{{if can $ "operator"}}<div class="actions"><a class="button" href="/orders/new">New record</a></div>{{end}}</div>
+{{if and .D.Empty (can $ "operator")}}<section class="card"><h2>Start here</h2><ol><li>Enter the name of the maker under Settings.</li><li>Add a <a href="/devices/new">device</a> and start revision 1 with its steps and components. Another person approves it.</li><li>Add <a href="/equipment/new">equipment</a> with calibration dates and <a href="/lots/new">component lots</a>.</li><li>Start a record for the first production order.</li></ol></section>{{end}}
+<div class="stats"><a class="stat{{if .D.NCs}} bad{{end}}" href="/ncs?state=open"><strong>{{len .D.NCs}}</strong><span>Nonconformances without decision</span></a><a class="stat{{if .D.Ready}} warn{{end}}" href="/orders?state=ready"><strong>{{.D.Ready}}</strong><span>Records ready for release</span></a><div class="stat"><strong>{{.D.Second}}</strong><span>Steps that wait for a second person</span></div><a class="stat" href="/lots?state=waiting"><strong>{{.D.Waiting}}</strong><span>Component lots to inspect</span></a><div class="stat"><strong>{{.D.Released30}}</strong><span>Devices released in the last 30 days</span></div></div>
+{{if .D.NCs}}<h2>Waiting for a decision</h2>{{template "nctable" .D.NCs}}{{end}}
+<h2>In production</h2>{{template "ordertable" .D.Open}}
+{{if or .D.Calibrate .D.Expiring}}<div class="grid two">
+{{if .D.Calibrate}}<section class="card"><h2>Calibration due</h2><table class="plain"><tbody>{{range .D.Calibrate}}<tr><td><a href="/equipment/{{.ID}}">{{.Title}}</a></td><td class="date">{{.Due.Text}}</td></tr>{{end}}</tbody></table></section>{{end}}
+{{if .D.Expiring}}<section class="card"><h2>Component lots that expire</h2><table class="plain"><tbody>{{range .D.Expiring}}<tr><td><a href="/lots/{{.Lot.ID}}">{{.Lot.Title}}</a></td><td class="num">{{num .Left}} left</td><td class="date">{{.Lot.Expires.Text}}</td></tr>{{end}}</tbody></table></section>{{end}}</div>{{end}}
+{{end}}

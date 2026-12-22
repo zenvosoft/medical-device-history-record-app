@@ -1,0 +1,12 @@
+{{define "content"}}
+{{$o := .D.Order}}{{$u := .D.Unit}}
+<div class="page-head"><h1>{{$u.Serial}} {{if $u.Scrapped}}{{badge "bad" "Scrapped"}}{{else}}{{template "orderstate" .D.OrderRow}}{{end}}</h1><div class="actions"><a class="button ghost" href="/orders/{{$o.ID}}">{{$o.Number}}</a><a class="button" href="/units/{{$u.ID}}/record">Full record</a></div></div>
+<p>{{.D.Device.Title}}, lot {{$o.LotCode}}, revision {{.D.Master.Revision}}</p>
+{{if $o.Open}}{{if $u.Scrapped}}{{else}}{{template "work" .}}{{if not .D.Now.Has}}<section class="card"><p>{{badge "good" "Finished"}} All steps of this device are signed.</p></section>{{end}}{{template "needs" .}}{{end}}{{end}}
+{{if .D.NCs}}<h2>Nonconformances</h2>{{template "nctable" .D.NCs}}{{end}}
+{{if not $u.Scrapped}}{{template "reportnc" .}}{{end}}
+{{template "entries" .}}
+{{template "uses" .}}
+<h2>Label</h2><p class="label">{{.D.Label}}</p>
+{{range .D.Shipments}}<section class="card">Shipped to <b>{{.Shipment.Customer}}</b> on {{.Shipment.Day.Text}}{{if .Shipment.Reference}}, {{.Shipment.Reference}}{{end}}.{{if .Shipment.Returned}} Returned on {{.Shipment.Returned.Text}}: {{.Shipment.ReturnNote}}{{end}}</section>{{end}}
+{{end}}
